@@ -1,8 +1,9 @@
 #:schema https://developers.openai.com/codex/config-schema.json
 
-# 保留 Astra 的日常推理基线；按具体任务调整，避免全局提高开销。
-model = "gpt-6-astra"
-model_reasoning_effort = "medium"
+# Astra 默认使用高推理强度与快速档，具体任务可显式覆盖。
+model = "gpt-6.3-astra"
+model_reasoning_effort = "high"
+service_tier = "fast"
 
 # 未指定的设置沿用宿主默认值；合并时保留已有权限、MCP 和项目配置。
 [features]

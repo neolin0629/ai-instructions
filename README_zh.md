@@ -59,7 +59,7 @@
 3. 将 `codex/skills/` 中的技能目录复制到 `~/.agents/skills/`。
 4. 将 `codex/config.toml` 合并到 `~/.codex/config.toml`，保留已有 MCP、插件和项目设置。
 
-使用中文版时，将源目录换成 `codex_zh/`。默认模型为 `gpt-6-astra`，推理强度为 `medium`。自定义 Agent 未覆盖模型或推理设置时，继承主 Agent 的设置。本仓库附带 `architect`、`product-manager`、`pro-writer`、`quant-guardrails` 技能和 `code-review` Agent。
+使用中文版时，将源目录换成 `codex_zh/`。模板默认使用 `gpt-6.3-astra`，推理强度为 `high`，服务档位为 `fast`。自定义 Agent 未覆盖模型或推理设置时，继承主 Agent 的设置。本仓库附带 `architect`、`product-manager`、`pro-writer`、`quant-guardrails` 技能和 `code-review` Agent。
 
 Codex 指令参考 OpenAI 的 [Astra 指南](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra)：收窄技能描述，按任务需要阅读资料，并持续推进到用户要求的结果。技能保持简短、自包含。设计与需求的边界仅适用于各自阶段，不会阻止已授权的后续实现。
 
@@ -79,7 +79,7 @@ Codex 指令参考 OpenAI 的 [Astra 指南](https://developers.openai.com/blog/
 
 `pro-writer` 用于撰写或修订专业报告、白皮书、正式方案、综述和长篇技术文章，负责论证、证据与表达；用户要求的需求与架构决策仍由对应技能处理。日常消息、README 和简单润色不触发该技能。
 
-配置附带官方 schema 指令，供编辑器校验。模型、推理强度和记忆设置值保持不变：`memories.disable_on_external_context = true` 将使用 MCP、网页搜索或工具搜索的对话排除在记忆生成之外，不会禁用记忆读取。其他设置若未在别处配置，则沿用宿主默认值，详见[配置参考](https://learn.chatgpt.com/docs/config-file/config-reference)。安装后，可分别尝试小修复、设计请求和只读审查，检查实际环境中的路由与完成行为；静态校验不能证明模型表现。
+配置附带官方 schema 指令，供编辑器校验。模板保留记忆设置，`memories.disable_on_external_context = true` 将使用 MCP、网页搜索或工具搜索的对话排除在记忆生成之外，不会禁用记忆读取。其他设置若未在别处配置，则沿用宿主默认值，详见[配置参考](https://learn.chatgpt.com/docs/config-file/config-reference)。安装后，可分别尝试小修复、设计请求和只读审查，检查实际环境中的路由与完成行为；静态校验不能证明模型表现。
 
 ##### MCP 与按需社媒插件
 
