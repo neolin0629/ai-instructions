@@ -1,20 +1,22 @@
 ---
 name: quant-guardrails
-description: "Correctness guardrails and storage tiers for quantitative work. Use when writing, designing, or reviewing code that touches market data (K-line, tick), factors, signals, backtests, paper or live trading, or when choosing storage (PostgreSQL / ClickHouse / DuckDB / Redis / Parquet) for a data pipeline. 触发词：行情、K 线、tick、因子、信号、回测、模拟盘、实盘、复权、存储选型。"
+description: "Establish quantitative data, execution, and storage conventions when designing, editing, or reviewing market data, factors, backtests, trading behavior, or their storage."
 ---
 
 # Quant Guardrails
 
+Apply only the guardrails relevant to affected behavior; pure naming or documentation edits do not require auditing the full data pipeline. Existing projects follow their own `AGENTS.md` contracts.
+
 ## Correctness
 
-- **No look-ahead bias**: a historical backtest must not use data unavailable at that point in time. When using lag / shift, state the lag period and distinguish the signal-generation timestamp from the execution timestamp.
-- **Adjustment and price basis**: state the adjustment method; distinguish the price used for signal computation from the price used for order execution.
+- **No look-ahead bias**: historical backtests must not use data unavailable at that point in time. State lag periods when using shift/lag, and distinguish event time, availability time, signal-generation time, and execution time.
+- **Adjustment and price basis**: state the adjustment method; distinguish signal-computation prices from order-execution prices.
 - **Timezone**: datetimes are either all timezone-aware or all naive — never mixed.
-- **Backtest realism**: account for slippage, commissions, capital constraints, margin, and liquidation risk. Never assume infinite capital at zero cost.
-- **Deployment order**: historical backtest → paper trading → small-capital live. No skipping stages.
-- **No fabricated quant logic**: never invent factor formulas, adjustment rules, data fields, or market-vendor APIs. When unsure, ask for the documentation.
+- **Backtest realism**: account for slippage, commissions, capital constraints, margin, and liquidation risk rather than assuming infinite capital at zero cost.
+- **Deployment order**: historical backtest → paper trading → small-capital live; execute only the authorized stage (writing trading code does not authorize live orders).
+- **No fabricated quant logic**: do not invent factor formulas, adjustment rules, data fields, or market-vendor APIs; ask for documentation when unsure.
 
-## Storage tiers (choose by purpose, never mix)
+## Storage preferences (defaults for new decisions, not migration mandates; follow existing project conventions)
 
 | Purpose | Choice |
 |---|---|
@@ -23,9 +25,9 @@ description: "Correctness guardrails and storage tiers for quantitative work. Us
 | Single-machine analysis, reading Parquet, fast SQL on medium data | DuckDB |
 | Real-time layer: message dispatch, tick cache, cross-process state, distributed locks, rate limiting | Redis |
 
-- Redis is never the system of record; critical data must land periodically in PG / CH. Neither historical nor relational data goes in Redis.
-- No CSV beyond 100k rows unless explicitly requested; use Parquet (zstd / snappy) for local caching.
+- Do not use Redis as the sole source of truth for authoritative business records or historical data; persist critical data durably.
+- Avoid CSV beyond 100k rows unless explicitly requested; use Parquet (zstd / snappy) for local caching.
 
 ## Verification
 
-Prove each guardrail with a check, not a claim: e.g. a test that truncates the input at time t and confirms every signal up to t is unchanged, an assertion that all timestamps share one tz policy, and a backtest report that lists the cost and slippage parameters used.
+Choose targeted checks matching the affected contracts (such as truncating input at time t to verify no look-ahead bias, asserting timezone consistency, or listing cost and slippage parameters in backtest output). Reuse existing evidence and stop once relevant checks pass rather than running every check on every task. For design-only requests, describe the required checks without running backtests or trading stages.

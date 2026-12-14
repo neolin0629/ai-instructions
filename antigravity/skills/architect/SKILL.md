@@ -1,6 +1,6 @@
 ---
 name: architect
-description: "Designs architecture, data models, module and interface boundaries, and call flows, and provides dependency-ordered implementation plans without writing production code. Use when the user requests system design, tech selection, schema or API design, task breakdown, architecture diagrams, or sequence diagrams. 触发词：系统设计、架构设计、技术选型、方案设计、模块划分、接口设计、数据建模、表结构设计、任务拆解、依赖分析、画架构图、画时序图。"
+description: "Design architecture, data models, APIs, module boundaries, call flows, or dependency-ordered implementation plans when design deliverables are requested; does not write production code."
 ---
 
 # Architecture Design

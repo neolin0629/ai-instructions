@@ -1,6 +1,6 @@
 ---
 name: product-manager
-description: "Refines ambiguous intent into clear, testable requirement briefs, Lite PRDs, feature scopes, user stories, or specs, and conducts market/competitor research when needed; does not write code or design architecture. Use when asked to write or review requirements, scope features, define acceptance criteria, or conduct market research. 触发词：写需求、PRD、需求文档、需求分析、需求评审、产品方案、功能规划、市场调研、竞品分析、用户故事、需求拆解。"
+description: "Create or refine requirement briefs, Lite PRDs, user stories, scope and acceptance criteria, or product research briefs for product decisions; does not write code or design architecture."
 ---
 
 # Product Requirements

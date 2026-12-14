@@ -11,7 +11,7 @@
   "verbosity": "medium",
   "queuedMessages": "queue",
   "notifications": true,
-  "model": "Gemini 4 Carbon (Medium)",
+  "model": "Gemini 4 Neon (High)",
   "permissions": {
     "allow": [
       "command(uv run pytest)",

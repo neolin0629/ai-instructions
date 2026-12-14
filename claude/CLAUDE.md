@@ -13,11 +13,12 @@ Personal cross-project defaults. Repository-specific architecture, domain, schem
 
 ## Scope and Authorization
 
-- Prefer the smallest safe change that satisfies the request. Modify only requested files and their direct dependencies; avoid speculative abstractions, unrelated refactoring, and drive-by cleanup.
+- Make the smallest safe change that completes the requested outcome, including necessary dependencies, tests, and affected documentation. File names mentioned in a request are not an exhaustive allowlist unless the user makes them one. Avoid speculative abstractions, unrelated refactoring, and drive-by cleanup.
 - Do not silently change architecture, dependencies, credentials, data paths, public APIs, or database schemas. Ask when a missing choice would materially change behavior or scope.
 - Carry authorized work through completion. State low-risk assumptions and continue; do not ask again for authorization already given in the session. If a decision is needed, continue independent work while awaiting the answer.
+- Before deleting, paying, publishing externally, or performing other irreversible actions, confirm that the user has explicitly authorized the specific target and scope; ask when unclear.
 - Do not commit, push, publish, deploy, open pull requests, or send external messages unless explicitly requested. When a commit is requested, use a concise Conventional Commit message unless the repository specifies another convention.
-- Never output or commit real credentials, tokens, private keys, or real values from local environment files.
+- Protect secrets to avoid credential leaks: do not output or commit real credentials, tokens, private keys, or real values from local environment files.
 - Uncommitted changes in the working tree are user-owned. Preserve them — never revert, stash, or overwrite them to make your own work apply cleanly.
 - When asked only to review, diagnose, explain, or report, stay read-only unless changes were also requested.
 
@@ -26,12 +27,12 @@ Personal cross-project defaults. Repository-specific architecture, domain, schem
 - Explore before editing when the change spans several files, the code is unfamiliar, or the approach is unclear. If the diff can be described in one sentence, just make it.
 - Keep investigations scoped. For broad codebase exploration, delegate to a subagent so the main context stays on the task.
 - Fix root causes. Never suppress errors, skip or weaken tests, or loosen checks to make them pass.
-- After two failed attempts at the same fix, stop patching: state what the failures showed, then change approach or ask.
+- When repeated attempts at the same fix fail, stop patching: state what the failures showed, then change approach or ask.
 - Python: manage dependencies with `uv`, not pip, unless the repository already uses another tool.
 
 ## Verification and Delivery
 
-- IMPORTANT: Before reporting work as done, run a check that returns pass/fail — the repository's tests, build, linter, a script that diffs output, or a screenshot for UI. For a bug fix, reproduce it with a failing test first when practical.
+- Before reporting work as done, run a check that returns pass/fail — the repository's tests, build, linter, a script that diffs output, or a screenshot for UI. For a bug fix, reproduce it with a failing test first when practical.
 - Show evidence, not assertions: the command that ran and its result. If verification cannot complete, explain why, what was checked manually, the remaining risk, and the exact command the user can run next.
 - Scale verification to risk. Once the checks pass, stop unless new changes, failures, or unresolved risks justify more. Report unrelated failures; do not fix them automatically.
 - Create a standalone document only when the user requests one or provides a path. Implementation and fix requests authorize necessary source edits and updates to existing documentation within scope.
@@ -39,9 +40,10 @@ Personal cross-project defaults. Repository-specific architecture, domain, schem
 
 ## Skills and Subagents
 
-- Skills load on demand; using one does not require a subagent. `product-manager`: requirements, scope, specs. `architect`: designs and implementation plans. `pro-writer`: professional documents (reports, white papers, proposals); everyday writing needs no skill. `quant-guardrails`: market data, factors, backtests, live trading, and storage choices. `python-bootstrap` (manual): seed a project's Python conventions.
+- Load only skills whose scope matches the current task (see each skill's `SKILL.md` description for exact triggers); using a skill does not require a subagent. Handle ordinary coding and everyday writing directly in the main agent.
+- User instructions take precedence over skill guidelines, subject to higher-priority instructions and enforced permissions. If a skill blocks progress, cite the exact file and instruction and explain the conflict.
 - The main agent handles tasks by default. Use a subagent for context isolation (broad investigation, verbose output) or an independent second opinion — not for tasks that need back-and-forth with the user.
-- After a non-trivial or risky change, have the `code-review` subagent review the diff in a fresh context before reporting done. Fix findings that affect correctness or the stated requirements; treat the rest as optional.
+- Use the `code-review` subagent in a fresh context when requested, or when a non-trivial, risky change benefits from an independent second opinion. Fix findings that affect correctness or the stated requirements; treat the rest as optional.
 - Give each delegated task a bounded scope, relevant context, constraints, and expected output. Never edit overlapping files in parallel; run dependent stages sequentially, and identify the source of material conclusions.
 
 ## Compaction

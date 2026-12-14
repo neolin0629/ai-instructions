@@ -31,7 +31,7 @@ Choose one language per tool. English and Chinese versions are semantically alig
 | `claude/settings.json` | Claude Code permission rules that enforce hard constraints deterministically, such as confirming pushes and sensitive-file reads |
 | `codex/config.toml` | Codex model, reasoning, memory, enabled Context7, and disabled social plugin defaults |
 | `codex/marketplace.json` + `plugins/social-mcp/` | Personal marketplace template and on-demand social MCP plugin |
-| `antigravity/settings.json` | Antigravity CLI (`agy`) defaults, sandbox execution policy, model selection (`Gemini 4 Carbon`), and command prefix permissions |
+| `antigravity/settings.json` | Antigravity CLI (`agy`) defaults, sandbox execution policy, model selection (`Gemini 4 Neon`), and command prefix permissions |
 | `antigravity/mcp_config.json` | Antigravity resident global MCP configuration (`context7` only) |
 | `antigravity/plugins/social-mcp/` | On-demand social media MCP plugin (`xiaohongshu` and `social-superpowers`, disabled by default) |
 | `reference/` | Reference material for authoring instructions; not loaded automatically |

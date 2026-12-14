@@ -1,6 +1,6 @@
 ---
 name: product-manager
-description: "把模糊意图收敛成清晰、可验证的需求简报、Lite PRD、功能范围、用户故事或 spec，必要时做市场与竞品调研；不写代码，不做系统设计。用户要求撰写或评审需求、规划功能、界定范围或验收标准、做市场调研时使用。触发词：写需求、PRD、需求文档、需求分析、需求评审、产品方案、功能规划、市场调研、竞品分析、用户故事、需求拆解。English trigger: write PRD, product requirements, feature planning, scope, user stories, market research, competitive analysis."
+description: "为产品决策创建或完善需求简报、Lite PRD、用户故事、范围与验收标准或产品调研简报；不写代码，不做架构设计。"
 ---
 
 # 产品需求

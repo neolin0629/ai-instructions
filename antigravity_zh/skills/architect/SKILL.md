@@ -1,6 +1,6 @@
 ---
 name: architect
-description: "设计架构、数据模型、模块与接口边界、调用流程，并给出按依赖排序的实施计划，不写生产实现代码。用户要求系统设计、技术选型、表结构或接口设计、任务拆解、架构图或时序图时使用。触发词：系统设计、架构设计、技术选型、方案设计、模块划分、接口设计、数据建模、表结构设计、任务拆解、依赖分析、画架构图、画时序图。English trigger: system design, architecture, tech selection, data modeling, schema design, API design, task breakdown, sequence diagram."
+description: "在需要设计交付物时，设计架构、数据模型、API、模块边界、调用流程或按依赖排序的实施计划；不写生产实现代码。"
 ---
 
 # 架构设计

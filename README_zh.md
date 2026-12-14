@@ -31,7 +31,7 @@
 | `claude/settings.json` | Claude Code 的权限规则：确定性执行推送确认、敏感文件读取确认等硬约束 |
 | `codex/config.toml` | Codex 模型、推理、记忆、默认启用的 Context7 和默认关闭的社媒插件设置 |
 | `codex/marketplace.json` + `plugins/social-mcp/` | 个人插件目录模板与按需社媒 MCP 插件 |
-| `antigravity/settings.json` | Antigravity CLI (`agy`) 默认模式、沙盒策略、模型选择（`Gemini 4 Carbon`）与命令前缀权限 |
+| `antigravity/settings.json` | Antigravity CLI (`agy`) 默认模式、沙盒策略、模型选择（`Gemini 4 Neon`）与命令前缀权限 |
 | `antigravity/mcp_config.json` | Antigravity 常驻全局 MCP 配置（仅保留通用研发服务 `context7`） |
 | `antigravity/plugins/social-mcp/` | 按需启停的社媒 MCP 插件包（`xiaohongshu` 与 `social-superpowers`，默认关闭） |
 | `reference/` | 供编写指令时参考的材料，不会自动加载 |

@@ -17,12 +17,12 @@
 - Format and lint: `ruff format`, `ruff check`
 - Type hints: required on all public API signatures and cross-module call boundaries
 - Docstrings: Google style for public modules, classes, and core functions; core functions state time / space complexity
-- MRE entry: files with runnable logic end with `if __name__ == "__main__":` containing realistic dummy data as a minimal reproducible example. Excluded: pure library modules (`__init__.py`, type-only / interface-only / constants modules), and any file whose `__main__` block is the real entry point — CLI commands, service launchers, scheduled jobs. Never displace a real entry point with dummy data.
+- Minimal reproduction: prefer package tests over adding dummy-data `__main__` blocks to every library module; never displace a real CLI or service entry point
 
 ## Data Integrity
 
 - `NaN` / `Inf` / division-by-zero / empty DataFrames must be handled explicitly — no silent drop or fillna; the strategy gets a comment
-- Type consistency: floats unified as `float64`, instrument codes unified as `str`
+- Type consistency: use `Decimal` for monetary/capital amounts per project contracts; follow schema contracts or consistent float precision for numeric columns; keep instrument codes as `str` (preserving leading zeros)
 - Index and ordering: explicitly check `is_monotonic_increasing` and duplicates before operating
 
 ## Performance (highest priority first)
@@ -44,10 +44,10 @@
 
 ## Testing and Dependencies
 
-- Core numerical computation and pure functions: pytest coverage > 80%, or the repository's own configured threshold when it has one — that wins
+- Coverage follows repository/CI config; when unconfigured, cover core logic and edge cases proportionally to risk without writing assertion-free tests to pad coverage
 - Tests cover normal inputs, edges (empty, single element, extremes), and abnormal inputs (NaN / Inf)
 - When randomness is involved, fix `random.seed` and `np.random.seed`
-- Run only the relevant test file or case during iterations; run the full suite before reporting done
+- Run relevant tests during iterations; before reporting done, run checks covering the affected surface, and run the full suite only for broad changes or when repository/CI gates require it
 - Dependencies go through `pyproject.toml` with dev separated from runtime: `uv sync` / `uv add` / `uv add --dev` / `uv run` / `uv lock`
 
 ```bash
