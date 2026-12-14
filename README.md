@@ -79,7 +79,9 @@ The table below describes this repository's instruction choices when adapting Cl
 
 `pro-writer` drafts or revises professional reports, white papers, proposals, literature reviews, and long-form technical articles. It handles argument, evidence, and expression; requirements and architecture decisions remain with their respective skills when requested. Routine messages, READMEs, and quick polishing do not trigger it.
 
-The config includes the official schema directive for editor validation. It retains the memory setting `memories.disable_on_external_context = true` excludes conversations using MCP, web search, or tool search from memory generation; it does not disable reading memories. Other settings use host defaults unless configured elsewhere. See the [configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference). After installation, try a small fix, a design request, and a read-only review to check routing and completion in your own environment; static validation cannot prove model behavior.
+The template enables local Codex memories with `features.memories = true`. By default, chats that use MCP tools, web search, or tool search can contribute to future memories. When upgrading, remove `memories.disable_on_external_context = true` to adopt this default. Use `/memories` to control whether the current chat can use or contribute to memories.
+
+The config includes the official schema for editor validation. See the [configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference) for other defaults. After installation, try a small fix, a design request, and a read-only review to check routing and completion in your own environment.
 
 ##### MCP and the on-demand social plugin
 

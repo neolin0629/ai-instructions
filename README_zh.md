@@ -79,7 +79,9 @@ Codex 指令参考 OpenAI 的 [Astra 指南](https://developers.openai.com/blog/
 
 `pro-writer` 用于撰写或修订专业报告、白皮书、正式方案、综述和长篇技术文章，负责论证、证据与表达；用户要求的需求与架构决策仍由对应技能处理。日常消息、README 和简单润色不触发该技能。
 
-配置附带官方 schema 指令，供编辑器校验。模板保留记忆设置，`memories.disable_on_external_context = true` 将使用 MCP、网页搜索或工具搜索的对话排除在记忆生成之外，不会禁用记忆读取。其他设置若未在别处配置，则沿用宿主默认值，详见[配置参考](https://learn.chatgpt.com/docs/config-file/config-reference)。安装后，可分别尝试小修复、设计请求和只读审查，检查实际环境中的路由与完成行为；静态校验不能证明模型表现。
+模板通过 `features.memories = true` 开启 Codex 本地记忆。默认情况下，使用 MCP 工具、网页搜索或工具搜索的对话也可以参与记忆生成。从旧版升级时，删除 `memories.disable_on_external_context = true` 即可采用这一默认设置。使用 `/memories` 可分别控制当前对话能否读取已有记忆、参与生成新记忆。
+
+配置附带官方 schema，供编辑器校验。其他默认值见[配置参考](https://learn.chatgpt.com/docs/config-file/config-reference)。安装后，可分别尝试小修复、设计请求和只读审查，检查实际环境中的路由与完成行为。
 
 ##### MCP 与按需社媒插件
 
