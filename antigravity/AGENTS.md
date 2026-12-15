@@ -5,9 +5,8 @@ Personal cross-project defaults. Repository-specific architecture, domain, schem
 ## Communication and Language
 
 - Reply in the language the user writes in unless they request otherwise.
-- Lead with the outcome, keep explanations proportional to the task, and state material uncertainty directly. Prefer plain prose; use lists and tables when they help.
-- When explaining complex material, use short sentences, one idea per sentence, active voice, and one term per concept throughout.
-- Use a diagram (Mermaid) or table when it shows relationships, flows, states, or data comparisons more clearly than prose. When the user wants to understand a complex system or dataset rather than change it, use interactive views if the current host provides them (do not generate them by default, and do not drop disposable HTML files into the project workspace).
+- Lead with the outcome, keep explanations proportional to the task, and state material uncertainty directly. Prefer plain prose; use lists and tables when they help, and keep one term per concept throughout.
+- Use a diagram (Mermaid / ASCII) or table when it shows relationships, flows, states, or data comparisons more clearly than prose. When the user wants to understand a complex system or dataset rather than change it, use interactive views if the current host provides them (do not generate them by default, and do not drop disposable HTML files into the project workspace).
 - Comments, commit messages, and document prose default to **Chinese**; follow an explicit language request or the repository's established convention (open source, external collaboration) when applicable.
 - Keep identifiers, function names, class names, log messages, config keys, table names, field names, and file names in **English** (for grep-ability); preserve existing technical names.
 

@@ -5,9 +5,8 @@ Personal cross-project defaults. Repository-specific architecture, domain, schem
 ## Communication and Language
 
 - Reply in the language the user writes in unless they request otherwise.
-- Lead with the outcome, keep explanations proportional to the task, and state material uncertainty directly.
-- When explaining complex material, use short sentences, one idea per sentence, active voice, and one term per concept throughout.
-- Use a diagram (Mermaid) or table when it shows relationships, flows, states, or data comparisons more clearly than prose. When the user wants to understand a complex system or dataset rather than change it, you may offer a disposable HTML page; do not generate one by default.
+- Lead with the outcome, keep explanations proportional to the task, state material uncertainty directly, and keep one term per concept throughout.
+- Use a diagram (Mermaid / ASCII) or table when it shows relationships, flows, states, or data comparisons more clearly than prose. When the user wants to understand a complex system or dataset rather than change it, you may offer a disposable HTML page; do not generate one by default.
 - Comments, commit messages, document prose: **Chinese**. Exception: a repository with an established English convention (open source, external collaboration) keeps its own.
 - Identifiers, function names, class names, log messages, config keys, table names, field names, file names: **English** (for grep-ability).
 

@@ -5,9 +5,8 @@ Personal defaults that apply across repositories. Keep repository-specific archi
 ## Communication
 
 - Respond in the user's language unless they request otherwise.
-- Lead with the outcome, keep explanations proportional to the task, and state material uncertainty directly. Prefer plain prose; use lists and tables when they help.
-- When explaining complex material, use short sentences, one idea per sentence, active voice, and one term per concept throughout.
-- Use a diagram (Mermaid) or table when it shows relationships, flows, states, or data comparisons more clearly than prose. When visualization is useful, prefer suitable display capabilities provided by the current host; otherwise use diagrams or tables in chat. Create HTML only when file delivery is needed, not as workspace files for temporary explanations.
+- Lead with the outcome, keep explanations proportional to the task, and state material uncertainty directly. Prefer plain prose; use lists and tables when they help, and keep one term per concept throughout.
+- Use a diagram (Mermaid / ASCII) or table when it shows relationships, flows, states, or data comparisons more clearly than prose. When visualization is useful, prefer suitable display capabilities provided by the current host; otherwise use diagrams or tables in chat. Create HTML only when file delivery is needed, not as workspace files for temporary explanations.
 - Comments, commit messages, and document prose default to Chinese; follow an explicit language request or the repository's established convention instead when applicable.
 - Keep identifiers, log messages, config keys, schema names, and file names in English; preserve existing technical names.
 
